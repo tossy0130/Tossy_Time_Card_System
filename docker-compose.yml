@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: timecard_api
+    ports:
+      - "8000:8000" # Windowsの 8000 → コンテナの 8000
+    volumes:
+      - ./backend:/app # Windows の C:\Users\tokot\dev01\timecard-docker\backend → /app
+      - ./data:/data # 共有データ
+    environment:
+      - TZ=Asia/Tokyo
